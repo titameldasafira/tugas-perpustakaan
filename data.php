@@ -4,6 +4,8 @@ Nama  : Tita Melda Safira
 NIM   : 250102095
 Kelas : TI-2C
 */
+
+require_once 'auth.php';
 require_once 'koneksi.php';
 
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
@@ -51,6 +53,13 @@ $jumlah = mysqli_num_rows($hasil);
 </head>
 <body>
     <h1>Data Anggota Perpustakaan</h1>
+    <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?></strong></p>
+    <a href="form_anggota.php">Tambah Anggota</a>
+    |
+    <form action="logout.php" method="POST" style="display:inline;"
+        onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
 
     <?php if ($status === "terhapus") { ?>
         <p class="sukses">Data anggota berhasil dihapus.</p>
